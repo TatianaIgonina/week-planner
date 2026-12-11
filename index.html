@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Планировщик недели</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html">Планировщик недели</a>
+      <nav class="menu">
+        <a href="index.html" class="active">Неделя</a>
+        <a href="tips.html">Советы</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>План на неделю</h1>
+    <p class="subtitle" id="weekRange"></p>
+
+    <div class="stats">
+      <div class="stat"><b id="statAll">0</b> всего задач</div>
+      <div class="stat"><b id="statDone">0</b> выполнено</div>
+      <div class="stat"><b id="statLeft">0</b> осталось</div>
+    </div>
+
+    <form class="add-form" id="addForm">
+      <input type="text" id="taskText" placeholder="Что нужно сделать?" maxlength="80">
+      <select id="taskDay">
+        <option value="0">Понедельник</option>
+        <option value="1">Вторник</option>
+        <option value="2">Среда</option>
+        <option value="3">Четверг</option>
+        <option value="4">Пятница</option>
+        <option value="5">Суббота</option>
+        <option value="6">Воскресенье</option>
+      </select>
+      <button type="submit">Добавить</button>
+    </form>
+    <p class="error" id="error" hidden>Введите текст задачи</p>
+
+    <div class="week" id="week"></div>
+
+    <button type="button" class="clear-btn" id="clearDone">Удалить выполненные</button>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© 2026 Игонина Т. А., группа ПИЮ-З-221. Контрольная работа, вариант 2</div>
+  </footer>
+
+  <script src="js/planner.js"></script>
+</body>
+</html>
