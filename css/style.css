@@ -1,0 +1,377 @@
+/* Общие настройки */
+:root {
+  --green: #0F766E;
+  --green-dark: #115E59;
+  --green-light: #E6F4F1;
+  --paper: #F6F3EC;
+  --text: #24292F;
+  --grey: #6B7280;
+  --line: #DDD8CC;
+  --red: #C2410C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--paper);
+}
+
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+}
+
+h1 {
+  margin: 30px 0 4px;
+  font-size: 32px;
+}
+
+h2 {
+  margin: 30px 0 10px;
+  font-size: 23px;
+}
+
+.subtitle {
+  margin: 0 0 20px;
+  color: var(--grey);
+}
+
+button {
+  padding: 9px 18px;
+  font: inherit;
+  color: #fff;
+  background: var(--green);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--green-dark);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--green);
+}
+
+/* Шапка */
+.header {
+  background: var(--green);
+  color: #fff;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+}
+
+.logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.menu a {
+  margin-left: 22px;
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.menu a:hover,
+.menu a.active {
+  opacity: 1;
+  border-bottom: 2px solid #fff;
+}
+
+/* Сводка */
+.stats {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  padding: 10px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--grey);
+}
+
+.stat b {
+  margin-right: 4px;
+  font-size: 20px;
+  color: var(--text);
+}
+
+/* Форма */
+.add-form {
+  display: flex;
+  gap: 10px;
+}
+
+.add-form input,
+.add-form select {
+  padding: 9px 10px;
+  font: inherit;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.add-form input {
+  flex: 1;
+}
+
+.add-form input.wrong {
+  border-color: var(--red);
+}
+
+.error {
+  margin: 6px 0 0;
+  color: var(--red);
+}
+
+/* Дни недели */
+.week {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 24px 0 18px;
+}
+
+.day {
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.day h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.day .date {
+  display: block;
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 13px;
+  color: var(--grey);
+}
+
+.day.today {
+  border: 2px solid var(--green);
+  background: var(--green-light);
+}
+
+.day.today .date::after {
+  content: "сегодня";
+  margin-left: 8px;
+  padding: 1px 7px;
+  font-size: 12px;
+  color: #fff;
+  background: var(--green);
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+.day ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.day li input {
+  margin-top: 4px;
+}
+
+.day li span {
+  flex: 1;
+  word-break: break-word;
+}
+
+.day li.done span {
+  color: var(--grey);
+  text-decoration: line-through;
+}
+
+.day .delete {
+  padding: 0 6px;
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--grey);
+  background: none;
+}
+
+.day .delete:hover {
+  color: var(--red);
+  background: none;
+}
+
+.day .empty {
+  margin: 0;
+  color: var(--grey);
+  font-style: italic;
+}
+
+.clear-btn {
+  margin-bottom: 30px;
+  color: var(--green);
+  background: #fff;
+  border: 1px solid var(--green);
+}
+
+.clear-btn:hover {
+  color: #fff;
+}
+
+.clear-btn:disabled {
+  color: var(--grey);
+  border-color: var(--line);
+  background: #fff;
+  cursor: default;
+}
+
+/* Страница советов */
+.tip-box {
+  padding: 18px 22px;
+  background: #fff;
+  border-left: 5px solid var(--green);
+  border-radius: 4px;
+}
+
+.tip-box h2 {
+  margin-top: 0;
+}
+
+.tip-text {
+  min-height: 48px;
+  font-size: 18px;
+}
+
+.tip-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tip-num {
+  color: var(--grey);
+}
+
+.steps li {
+  margin-bottom: 6px;
+}
+
+.rules {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.rule {
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+.rule h3 {
+  margin: 0 0 6px;
+  color: var(--green);
+}
+
+.rule p {
+  margin: 0;
+}
+
+/* Подвал */
+.footer {
+  padding: 16px 0;
+  font-size: 13px;
+  color: #fff;
+  background: var(--green-dark);
+}
+
+/* Телефон */
+@media (max-width: 700px) {
+  h1 {
+    font-size: 26px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 0;
+  }
+
+  .menu a {
+    margin: 0 10px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 8px 6px;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .stat b {
+    display: block;
+    margin: 0;
+  }
+
+  .add-form {
+    flex-direction: column;
+  }
+
+  .week,
+  .rules {
+    grid-template-columns: 1fr;
+  }
+
+  .tip-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
